@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0F3D6E">
-<meta name="app-version" content="1.0.1">
+<meta name="app-version" content="1.0.2">
 <meta name="description" content="일반 병원·치과 진료를 말로 기록해 양호일지 양식(.hwpx)으로 저장하는 앱">
 <title>말로 양호일지</title>
 <link rel="manifest" href="manifest.json">
@@ -346,6 +346,64 @@ select.text-input{padding-right:28px;appearance:none;-webkit-appearance:none;bac
 .relay-set{margin-top:12px;padding-top:10px;border-top:1px solid var(--line2)}
 .empty-line{padding:12px 4px;font-size:11px;color:var(--muted);text-align:center}
 
+/* ── 메일로 보내기 (말로 보육일지 v4.3 방식) ── */
+.mail-label{font-size:11px;font-weight:700;color:var(--muted);margin:14px 2px 7px;letter-spacing:-0.01em}
+.mail-label:first-child{margin-top:0}
+.rc-list{display:flex;flex-direction:column;gap:7px}
+.rc-card{border:1px solid var(--line);border-radius:13px;background:#fff;padding:4px 10px 10px;transition:border-color .15s ease,background-color .15s ease,box-shadow .15s ease}
+.rc-card.sel{border-color:var(--brand2);background:var(--tint2);box-shadow:inset 0 0 0 1px var(--brand2)}
+.rc-head{display:flex;align-items:center;gap:9px;width:100%;min-height:44px;padding:4px 2px;border:none;background:transparent;text-align:left}
+.rc-dot{width:20px;height:20px;border-radius:50%;border:2px solid #CBD5E1;background:#fff;flex:none;position:relative}
+.rc-card.sel .rc-dot{border-color:var(--brand2)}
+.rc-card.sel .rc-dot::after{content:'';position:absolute;inset:3px;border-radius:50%;background:var(--brand2)}
+.rc-title{font-size:12.5px;font-weight:700;color:var(--ink);letter-spacing:-0.01em}
+.rc-tag{margin-left:auto;font-size:10px;font-weight:700;color:var(--green);background:var(--green-bg);border-radius:999px;padding:3px 8px;white-space:nowrap}
+.rc-tag2{margin-left:auto;font-size:10px;font-weight:500;color:var(--muted);white-space:nowrap}
+.rc-input{width:100%;height:42px;border:1px solid var(--line);border-radius:11px;padding:0 12px;font-size:13px;font-weight:600;color:var(--ink);background:#F8FAFC}
+.rc-input::placeholder{color:var(--faint);font-weight:500}
+.rc-input:focus{outline:none;border-color:var(--brand2);background:#fff;box-shadow:0 0 0 3px var(--field-focus)}
+.rc-input.bad{border-color:var(--danger);background:var(--danger-bg)}
+.rc-hint{margin:6px 2px 0;font-size:10px;color:var(--muted);line-height:1.5}
+.rc-empty{margin:0;padding:9px 4px 2px;font-size:10.5px;color:var(--muted);line-height:1.55}
+.rc-trow{display:flex;align-items:center;gap:2px}
+.rc-trow .rc-head{flex:1 1 auto;min-width:0}
+.rc-tinfo{display:flex;flex-direction:column;gap:1px;min-width:0}
+.rc-tinfo b{font-size:12.5px;font-weight:700;color:var(--ink);overflow-wrap:anywhere}
+.rc-tinfo .rc-email{font-size:11px;color:var(--muted);font-weight:500;overflow-wrap:anywhere}
+.rc-tinfo .rc-email.solo{font-size:12.5px;color:var(--ink);font-weight:700}
+.rc-del{width:36px;height:36px;flex:none;border:none;background:transparent;color:var(--faint);border-radius:9px;display:inline-flex;align-items:center;justify-content:center}
+.rc-del svg{width:15px;height:15px}
+.rc-del:active{background:#F1F5F9}
+.rc-teacher .inline-confirm{margin:0 0 6px}
+.rc-add{width:100%;height:42px;margin-top:7px;border-radius:11px;border:1.5px dashed var(--tint-line);background:var(--tint);color:var(--brand);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:5px}
+.rc-add svg{width:14px;height:14px}
+.rc-add:active{filter:brightness(.98)}
+.rc-addform{margin-top:7px;border:1px solid var(--tint-line);background:var(--tint2);border-radius:13px;padding:11px}
+.rc-addform .field + .field{margin-top:9px}
+.rc-addform .field label{display:block;font-size:10.5px;font-weight:700;color:var(--muted);margin-bottom:5px}
+.rc-addform .field input{width:100%;height:42px;border-radius:11px;border:1px solid var(--line);padding:0 12px;font-size:13px;font-weight:600;color:var(--ink);background:#fff;outline:none;min-width:0}
+.rc-addform .field input:focus{border-color:var(--brand2);box-shadow:0 0 0 3px var(--field-focus)}
+.rc-addform-actions{display:flex;gap:7px;margin-top:9px}
+.rc-addform-actions .btn-ghost{flex:1;height:42px;font-size:12px}
+.rc-addform-actions .btn-mini{flex:1.2;height:42px;font-size:12.5px}
+.dc-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.dc-chip{height:32px;padding:0 11px;border-radius:999px;border:1px solid var(--tint-line);background:#fff;color:var(--brand);font-size:11.5px;font-weight:700}
+.dc-chip:active{background:var(--tint)}
+.inline-confirm{display:flex;align-items:center;gap:6px;padding:7px 8px 7px 10px;border-radius:10px;background:var(--danger-bg);border:1px solid var(--danger-line)}
+.inline-confirm .ic-text{flex:1;min-width:0;font-size:10.5px;font-weight:600;color:var(--ink2);line-height:1.4}
+.inline-confirm .ic-btn{height:32px;padding:0 11px;border-radius:9px;font-size:11px;font-weight:700;background:#fff;border:1px solid var(--line);color:var(--ink2);white-space:nowrap;flex:none}
+.inline-confirm .ic-btn.danger{background:#DC2626;border-color:#DC2626;color:#fff}
+.mail-send{display:flex;flex-direction:column;gap:8px}
+.mail-send-btn{width:100%;height:50px;padding:0 14px;border:none;border-radius:13px;background:linear-gradient(180deg,var(--pri-a) 0%,var(--pri-b) 60%,var(--pri-c) 100%);color:#fff;font-size:13.5px;font-weight:700;letter-spacing:-0.01em;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;box-shadow:0 6px 14px var(--pri-shadow)}
+.mail-send-btn svg{width:17px;height:17px;flex:none}
+.mail-send-btn:active{transform:scale(.99)}
+.mail-send-btn:disabled{opacity:.6;cursor:default;box-shadow:none;transform:none}
+.mail-status{padding:9px 12px;border-radius:11px;font-size:11.5px;font-weight:700;line-height:1.5;word-break:keep-all;text-align:center}
+.mail-status.info{background:var(--tint);border:1px solid var(--tint-line);color:var(--brand)}
+.mail-status.ok{background:var(--green-bg);border:1px solid var(--green-line);color:var(--green)}
+.mail-status.err{background:var(--danger-bg);border:1px solid var(--danger-line);color:#B42318}
+.mail-send-note{margin:0;font-size:10.5px;color:var(--muted);line-height:1.5;text-align:center;word-break:keep-all}
+
 /* install guide */
 .install-guide{display:flex;flex-direction:column;gap:8px}
 .ig-step{display:flex;align-items:flex-start;gap:9px;padding:11px 12px;border-radius:11px;background:var(--tint2);border:1px solid var(--tint-line);font-size:12px;font-weight:600;color:var(--ink);line-height:1.45}
@@ -546,10 +604,10 @@ body.viewer-open .toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 86px
 (function () {
   'use strict';
 
-  var APP_VERSION = '1.0.1';
+  var APP_VERSION = '1.0.2';
   var STORAGE_KEY = 'nurse-log:v1';
-  // 메일 자동 발송기(Google Apps Script 웹 앱) 주소 — 비워 두면 메일 시트에서 이 기기에만 설정하거나 메일 앱으로 열 수 있어요.
-  var MAIL_RELAY_URL = '';
+  // 메일 자동 발송기(Google Apps Script 웹 앱) 주소 — 말로 보육일지(v4.3)와 같은 무료 발송기를 함께 쓴다.
+  var MAIL_RELAY_URL = 'https://script.google.com/macros/s/AKfycbwI7DGLnnbmjlgWXfuPopp1KgGO1D0o0CrQV0HJGPJqqFdsjU_Hjf_cUuORSzKm-veTPw/exec';
   var MAIL_RELAY_KEY = 'nurse-log:mailrelay';
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
   var RESTART_DELAY = 160;
@@ -868,10 +926,15 @@ body.viewer-open .toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 86px
   var toastTimer = null;
   function showToast(msg, ms) {
     var t = $('toast'); if (!t) return;
+    // 새 알림이 뜨면 이전 말풍선은 바로 치우고 글자를 갈아끼운다 — 두 개의 토스트가 겹쳐 보이지 않게.
+    if (toastTimer) { clearTimeout(toastTimer); toastTimer = null; }
+    var shown = document.querySelectorAll('.toast.show');
+    for (var i = 0; i < shown.length; i++) { if (shown[i] !== t) shown[i].classList.remove('show'); }
+    t.classList.remove('show');
     t.textContent = msg;
+    void t.offsetWidth;
     t.classList.add('show');
-    if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { t.classList.remove('show'); }, ms || 2600);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); toastTimer = null; }, ms || 2600);
   }
   function hideToast() {
     var t = $('toast'); if (!t) return;
@@ -1546,89 +1609,119 @@ body.viewer-open .toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 86px
       return ok;
     } catch (e) { return false; }
   }
-  var HWPX_SHARE_TYPES = ['application/hwp+zip', 'application/zip', 'application/octet-stream'];
-  var FILE_SHARE_BLOCKED_MSG = '이 브라우저는 한글 파일 바로 공유를 막아 뒀어요. 먼저 [한글 문서(.hwpx) 저장]으로 저장한 뒤 카톡에서 첨부해 주세요.';
-  /* .hwpx 파일을 공유 창에 넘길 수 있는지 MIME 순서대로 물어본다. 확장자는 .hwpx 그대로 둔다. */
-  function pickShareFile(blob, name) {
-    if (typeof File !== 'function' || typeof navigator.canShare !== 'function') return null;
-    for (var i = 0; i < HWPX_SHARE_TYPES.length; i++) {
-      var f = null;
-      try { f = new File([blob], name, { type: HWPX_SHARE_TYPES[i] }); } catch (e) { f = null; }
-      if (!f) continue;
-      var ok = false;
-      try { ok = !!navigator.canShare({ files: [f] }); } catch (e) { ok = false; }
-      if (ok) return f;
-    }
-    return null;
+  /* ══════════ 휴대폰으로 공유하기 (말로 보육일지 v4.3 방식) ══════════ */
+  // 크롬은 .hwpx 파일 공유를 막아 두었기 때문에, 파일이 아니라 ‘양호일지 글자’를
+  // 폰 공유 창(카톡·문자·메일 등)으로 넘긴다. 공유 창이 없는 PC에서는 클립보드로 복사한다.
+  function copyShareText(text) {
+    copyTextToClipboard(text).then(function (ok) {
+      if (ok) showToast('복사 완료! 원하는 앱에 붙여넣기 하세요.', 3600);
+      else showToast('복사가 막혔어요. 양호일지 내용을 길게 눌러 직접 복사해 주세요.', 3600);
+    });
   }
   function doSharePhone(doc) {
     doc = doc || docData();
+    // 녹음 중이면 먼저 멈춰서 저장한 뒤 공유한다.
+    if (activeSession) { requestStop(activeSession, function () { doSharePhone(doc); }); return; }
+    var title = mailSubjectText(doc);
     var text = buildShareText(doc);
-    var title = '양호일지 ' + dateLongText(doc.date);
-    var name = hwpxFileName(doc);
-    var isAbort = function (err) { return !!err && err.name === 'AbortError'; };
-    var copySummary = function (preMsg) {
-      copyTextToClipboard(text).then(function (ok) {
-        if (ok) showToast((preMsg ? preMsg + ' ' : '') + '복사 완료! 원하는 앱에 붙여넣기 하세요.', preMsg ? 6500 : 3600);
-        else showToast((preMsg ? preMsg + ' ' : '') + '복사하지 못했어요. 양식 미리보기에서 확인해 주세요.', preMsg ? 6000 : 3600);
+    if (typeof navigator.share !== 'function') { copyShareText(text); return; }
+    var p;
+    try { p = navigator.share({ title: title, text: text }); }
+    catch (e) { copyShareText(text); return; }
+    if (p && typeof p.then === 'function') {
+      p.then(function () { showToast('공유 창을 열었어요', 2000); }, function (err) {
+        if (err && err.name === 'AbortError') return;  // 사용자가 공유 창을 닫음
+        copyShareText(text);
       });
-    };
-    // 파일 공유가 안 되는 브라우저에서는 예전처럼 요약 글자를 공유(없으면 복사)하고 안내를 띄운다.
-    var shareSummaryText = function () {
-      var hint = function () { showToast(FILE_SHARE_BLOCKED_MSG, 5600); };
-      if (typeof navigator.share !== 'function') { copySummary(FILE_SHARE_BLOCKED_MSG); return; }
-      var p = null;
-      try { p = navigator.share({ title: title, text: text }); } catch (e) { copySummary(FILE_SHARE_BLOCKED_MSG); return; }
-      if (p && p.then) {
-        p.then(hint, function (err) {
-          if (isAbort(err)) return;
-          copySummary(FILE_SHARE_BLOCKED_MSG);
-        });
-      } else { hint(); }
-    };
-
-    if (typeof navigator.share === 'function' && typeof navigator.canShare === 'function') {
-      var blob = null;
-      try { blob = makeHwpx(doc).blob; } catch (e) { blob = null; }
-      if (blob) {
-        var file = pickShareFile(blob, name);
-        if (file) {
-          var sp = null;
-          try { sp = navigator.share({ files: [file], title: title }); }
-          catch (e) {
-            if (!isAbort(e)) shareSummaryText();
-            return;
-          }
-          if (sp && sp.then) {
-            sp.then(function () {
-              showToast(name + ' 파일을 공유 창으로 보냈어요.', 3600);
-            }, function (err) {
-              if (isAbort(err)) return;
-              shareSummaryText();
-            });
-          }
-          return;
-        }
-      }
+    } else {
+      showToast('공유 창을 열었어요', 2000);
     }
-    shareSummaryText();
   }
   function mailRelayEndpoint() {
     var v = '';
     try { v = localStorage.getItem(MAIL_RELAY_KEY) || ''; } catch (e) {}
     return cleanStr(v || MAIL_RELAY_URL || '', 400);
   }
-  function isValidRelayUrl(u) {
-    var s = String(u || '').trim();
-    return s.indexOf('https://script.google.com/') === 0 && s.indexOf('/macros/s/') > 0 && s.slice(-5) === '/exec';
-  }
   function mailSubjectText(doc) {
     return '[양호일지] ' + dateLongText(doc.date) + ' ' + MODE_KO[doc.mode] + (doc.total ? ' (' + doc.total + '명)' : '');
   }
-  function buildMailBody(doc) {
-    return buildShareText(doc) + '\n\n※ 한글 파일(.hwpx)은 메일 앱에서 직접 첨부해 주세요.';
-  }
+  // 메일 본문 — 한글 문서(.hwpx)와 같은 내용을 글자로 풀어 쓴다(첨부 파일은 발송기가 붙인다).
+  function buildMailBody(doc) { return buildShareText(doc); }
   function isValidEmail(s) { return /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(String(s || '').trim()); }
+
+  /* ══════════ 메일 보내기 (말로 보육일지 v4.3 방식) ══════════ */
+  // 받는 사람(내 메일·다른 선생님 메일·직접 입력)을 고르고 [한글 파일 메일로 보내기] 한 번을 누르면,
+  // 양호일지 한글 문서(.hwpx)를 만들어 무료 Google Apps Script 발송기를 거쳐 그 메일로 바로 보낸다.
+  var MAIL_KEY = 'nurse-log:mail:v1';
+  var MAIL_DOMAINS = ['naver.com', 'gmail.com', 'daum.net', 'kakao.com'];
+  var MAIL_UNSET_MSG = '메일 자동 발송 연결 준비 중이에요. 잠시 후 다시 이용해 주세요.';
+  var MAIL_DONE_MSG = '메일을 보냈어요! (한글 파일 첨부 완료)';
+  var MAIL_FAIL_MSG = '메일을 보내지 못했어요. 잠시 뒤 다시 해 보거나, 인터넷 연결을 확인해 주세요.';
+  var MAIL_SENDING_MSG = '한글 파일을 만들어 보내는 중이에요…';
+  var mailStore = { self: '', teachers: [] };
+  var mailSeq = 0;
+
+  function newMailTid() { mailSeq += 1; return 'm' + Date.now().toString(36) + mailSeq.toString(36); }
+  function cleanEmail(s) { return String(s == null ? '' : s).replace(/\s+/g, ''); }
+  function emailOk(s) {
+    var v = cleanEmail(s);
+    if (!v || v.length > 254) return false;
+    return /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/.test(v);
+  }
+  function loadMailStore() {
+    var out = { self: '', teachers: [] };
+    var obj = null;
+    try { obj = JSON.parse(localStorage.getItem(MAIL_KEY) || 'null'); } catch (e) { obj = null; }
+    if (obj && typeof obj === 'object') {
+      if (typeof obj.self === 'string' && emailOk(obj.self)) out.self = cleanEmail(obj.self);
+      if (Array.isArray(obj.teachers)) {
+        var seen = {};
+        obj.teachers.forEach(function (t) {
+          if (!t || typeof t.email !== 'string') return;
+          var em = cleanEmail(t.email);
+          if (!emailOk(em) || seen[em.toLowerCase()]) return;
+          seen[em.toLowerCase()] = true;
+          var nm = String(t.name == null ? '' : t.name).replace(/\s+/g, ' ').trim().slice(0, 20);
+          var id = (typeof t.id === 'string' && /^[a-z0-9]+$/.test(t.id)) ? t.id : newMailTid();
+          out.teachers.push({ id: id, name: nm, email: em });
+        });
+      }
+    }
+    mailStore = out;
+  }
+  function saveMailStore() {
+    try { localStorage.setItem(MAIL_KEY, JSON.stringify({ v: 1, self: mailStore.self, teachers: mailStore.teachers })); } catch (e) {}
+  }
+  function mailTeacherOf(id) {
+    var found = null;
+    mailStore.teachers.forEach(function (t) { if (t.id === id) found = t; });
+    return found;
+  }
+  // 메일 주소 칸 아래에 붙는 @도메인 빠른 입력 칩 (아이디만 적고 한 번에 채우기)
+  function bindEmailField(input, chipsEl, onVal) {
+    function paintChips() {
+      if (!chipsEl) return;
+      var v = cleanEmail(input.value);
+      var show = v.length > 0 && v.indexOf('@') < 0;
+      chipsEl.hidden = !show;
+      if (show) {
+        chipsEl.innerHTML = MAIL_DOMAINS.map(function (d) {
+          return '<button type="button" class="dc-chip" data-domain="' + d + '">@' + d + '</button>';
+        }).join('');
+      }
+    }
+    input.addEventListener('input', function () { paintChips(); if (onVal) onVal(cleanEmail(input.value), input); });
+    if (chipsEl) chipsEl.addEventListener('click', function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest('[data-domain]') : null;
+      if (!b) return;
+      var local = cleanEmail(input.value);
+      if (!local || local.indexOf('@') >= 0) return;
+      input.value = local + '@' + b.getAttribute('data-domain');
+      paintChips();
+      if (onVal) onVal(cleanEmail(input.value), input);
+    });
+    paintChips();
+  }
   /* ══════════ 화면 그리기 ══════════ */
   function waveBarsHtml() {
     var hs = [4, 7, 11, 17, 10, 15, 21, 14, 8, 12, 19, 10, 15, 8, 12, 18, 11, 7, 5, 9, 6, 4];
@@ -2400,78 +2493,321 @@ body.viewer-open .toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 86px
     var doc = docData();
     openSheet('저장 · 메일 · 카톡', function (body) {
       var h = '';
-      h += '<button type="button" class="sheet-btn pri" data-act="hwpx-save"><span class="sb-ic">' + ic('i-dl') + '</span><span>한글 문서(.hwpx) 저장<small>지금 화면 그대로 양호일지 파일을 만들어 내려받아요</small></span></button>';
-      h += '<button type="button" class="sheet-btn" data-act="share-phone"><span class="sb-ic">' + ic('i-share') + '</span><span>한글 파일(.hwpx) 공유하기<small>카톡·문자로 .hwpx 파일을 바로 보내요 (안 되면 글자 요약으로)</small></span></button>';
-      h += '<button type="button" class="sheet-btn" data-act="mail-open"><span class="sb-ic">' + ic('i-mail') + '</span><span>메일 보내기<small>한글 파일을 첨부해 메일로 보내요</small></span></button>';
+      h += '<button type="button" class="sheet-btn pri" data-act="hwpx-save"><span class="sb-ic">' + ic('i-dl') + '</span><span>한글 문서(.hwpx) 저장<small>폰 다운로드 폴더에 저장해요</small></span></button>';
+      h += '<button type="button" class="sheet-btn" data-act="share-phone"><span class="sb-ic">' + ic('i-share') + '</span><span>카톡·문자로 요약 보내기<small>진료 내용을 글자로 바로 보내요</small></span></button>';
+      h += '<button type="button" class="sheet-btn" data-act="mail-open"><span class="sb-ic">' + ic('i-mail') + '</span><span>한글 파일 메일로 보내기<small>버튼 한 번에 .hwpx 첨부 발송</small></span></button>';
       h += '<p class="sheet-note">' + esc(dateLongText(doc.date)) + ' · ' + MODE_KO[doc.mode] + ' · 선택 ' + doc.total + '명. 한글 파일은 이 기기 안에서 만들어지고 내가 누를 때만 밖으로 나가요.</p>';
       body.innerHTML = h;
     });
   }
-  function showMailErr(msg) {
-    var el = $('mailErr');
-    if (el) { el.hidden = false; el.textContent = msg; }
-    var to = $('mailTo'); if (to) { try { to.focus(); } catch (e) {} }
-  }
   function openMailSheet() {
     var doc = docData();
-    var relay = mailRelayEndpoint();
-    openSheet('메일 보내기', function (body) {
-      var h = '';
-      h += '<label class="field-lbl" for="mailTo">받는 사람 메일</label><input class="text-input" id="mailTo" type="email" inputmode="email" placeholder="받는 사람 메일 주소" autocomplete="off">';
-      h += '<p class="err-line" id="mailErr" hidden></p>';
-      if (relay) {
-        h += '<button type="button" class="sheet-btn pri" id="mailSendBtn" style="width:100%"><span class="sb-ic">' + ic('i-mail') + '</span><span>한글 파일 메일로 보내기<small>받는 사람에게 .hwpx 파일을 첨부해 보내요</small></span></button>';
-        h += '<p class="sheet-note" id="mailResult" hidden></p>';
-      } else {
-        h += '<p class="notice-box">메일 자동 발송 발송기가 아직 연결되지 않았어요. 아래 [메일 앱 열기]로 주소·제목·본문이 채워진 메일 앱을 열어 한글 파일을 직접 첨부하거나, [한글 파일(.hwpx) 저장]으로 받아 첨부해 주세요.</p>';
-        h += '<button type="button" class="sheet-btn" id="mailAppBtn"><span class="sb-ic">' + ic('i-mail') + '</span><span>메일 앱 열기<small>받는 사람·제목·본문을 채워 메일 앱을 열어요</small></span></button>';
-        h += '<button type="button" class="sheet-btn" id="mailSaveBtn"><span class="sb-ic">' + ic('i-dl') + '</span><span>한글 파일(.hwpx) 저장<small>받아 둔 파일을 메일 앱에서 직접 첨부해요</small></span></button>';
-        h += '<div class="relay-set"><label class="field-lbl" for="relayInput">발송기 주소 설정 (관리자, 선택)</label><div class="add-row"><input class="text-input" id="relayInput" placeholder="발송기 주소를 붙여넣으세요" autocomplete="off"><button type="button" class="btn-mini" id="relaySaveBtn">저장</button></div><p class="err-line" id="relayErr" hidden></p><p class="sheet-note">무료 Google Apps Script 발송기 주소를 넣으면 이 기기에서 바로 메일로 보낼 수 있어요. 주소는 이 기기에만 저장돼요.</p></div>';
-      }
-      h += '<p class="sheet-note">' + esc(mailSubjectText(doc)) + '</p>';
-      body.innerHTML = h;
-    });
+    var open = function () {
+      loadMailStore();
+      var sel = { type: mailStore.self ? 'self' : '', id: null };
+      var confirmDel = null;
+      var sending = false;
+
+      var footHtml =
+        '<div class="mail-send">' +
+          '<button type="button" class="mail-send-btn" id="mailSendBtn" aria-label="한글 파일 메일로 보내기">' + ic('i-mail') + '<span>한글 파일 메일로 보내기</span></button>' +
+          '<div class="mail-status" id="mailStatus" role="status" aria-live="polite" hidden></div>' +
+          '<p class="mail-send-note" id="mailSendNote">작성한 내용을 한글 파일(.hwpx)로 만들어 선택한 메일로 바로 보내드려요.</p>' +
+        '</div>';
+
+      openSheet('메일 보내기', function (body) {
+        body.innerHTML =
+          '<div class="mail-root" id="mailRoot">' +
+            '<div class="mail-label">받는 사람</div>' +
+            '<div class="rc-list" id="rcList" role="radiogroup" aria-label="받는 사람">' +
+              '<div class="rc-card" id="rcSelf" data-rc="self">' +
+                '<button type="button" class="rc-head" id="pickSelf" data-pick="self" role="radio" aria-checked="false">' +
+                  '<span class="rc-dot"></span><span class="rc-title">내 메일</span>' +
+                  '<span class="rc-tag" id="selfTag" hidden>저장됨</span>' +
+                '</button>' +
+                '<input class="rc-input" id="mailSelf" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="아이디@naver.com" aria-label="내 메일 주소">' +
+                '<div class="dc-chips" id="selfChips" hidden></div>' +
+                '<p class="rc-hint">한 번 적어 두면 이 기기에만 저장되고, 다음부터는 이 메일로 바로 보내요.</p>' +
+              '</div>' +
+              '<div id="teacherList"></div>' +
+              '<button type="button" class="rc-add" id="addTeacherBtn">' + ic('i-plus') + '<span>다른 선생님 메일 추가</span></button>' +
+              '<div class="rc-addform" id="addTeacherForm" hidden>' +
+                '<div class="field"><label for="tName">선생님 이름 (선택)</label><input id="tName" type="text" maxlength="20" autocomplete="off" placeholder="예: 김선생" enterkeyhint="next"></div>' +
+                '<div class="field"><label for="tEmail">메일 주소</label><input id="tEmail" type="email" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="아이디@naver.com" enterkeyhint="done"><div class="dc-chips" id="tChips" hidden></div></div>' +
+                '<p class="err-line" id="tErr" role="alert" hidden></p>' +
+                '<div class="rc-addform-actions">' +
+                  '<button type="button" class="btn-ghost" id="tCancel">취소</button>' +
+                  '<button type="button" class="btn-mini" id="tConfirm">저장</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="rc-card" id="rcDirect" data-rc="direct">' +
+                '<button type="button" class="rc-head" id="pickDirect" data-pick="direct" role="radio" aria-checked="false">' +
+                  '<span class="rc-dot"></span><span class="rc-title">직접 입력</span><span class="rc-tag2">이번만 보내기</span>' +
+                '</button>' +
+                '<input class="rc-input" id="mailDirect" type="email" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="아이디@naver.com" aria-label="직접 입력할 메일 주소">' +
+                '<div class="dc-chips" id="directChips" hidden></div>' +
+              '</div>' +
+            '</div>' +
+            '<p class="err-line" id="mailErr" role="alert" hidden></p>' +
+          '</div>';
+
+        var root = $('mailRoot');
+        var selfIn = $('mailSelf');
+        var directIn = $('mailDirect');
+        selfIn.value = mailStore.self || '';
+        $('selfTag').hidden = !mailStore.self;
+
+        function setStatus(kind, msg) {
+          var el = $('mailStatus');
+          if (!el) return;
+          if (!msg) { el.hidden = true; el.textContent = ''; el.className = 'mail-status'; return; }
+          el.className = 'mail-status ' + kind;
+          el.textContent = msg;
+          el.hidden = false;
+        }
+
+        function setSel(type, id) {
+          var nextType = type || '', nextId = id || null;
+          if (sel.type !== nextType || sel.id !== nextId) setStatus('', '');
+          sel.type = nextType; sel.id = nextId;
+          paintSel();
+        }
+        function paintSel() {
+          var selfCard = $('rcSelf'), directCard = $('rcDirect');
+          if (selfCard) {
+            selfCard.classList.toggle('sel', sel.type === 'self');
+            var sh = selfCard.querySelector('.rc-head');
+            if (sh) sh.setAttribute('aria-checked', sel.type === 'self' ? 'true' : 'false');
+          }
+          if (directCard) {
+            directCard.classList.toggle('sel', sel.type === 'direct');
+            var dh = directCard.querySelector('.rc-head');
+            if (dh) dh.setAttribute('aria-checked', sel.type === 'direct' ? 'true' : 'false');
+          }
+          var cards = root.querySelectorAll('.rc-teacher');
+          for (var i = 0; i < cards.length; i++) {
+            var on = sel.type === 'teacher' && cards[i].getAttribute('data-tid') === sel.id;
+            cards[i].classList.toggle('sel', on);
+            var hd = cards[i].querySelector('.rc-head');
+            if (hd) hd.setAttribute('aria-checked', on ? 'true' : 'false');
+          }
+        }
+        function setErr(msg, el) {
+          var e = $('mailErr');
+          if (!e) return;
+          [selfIn, directIn].forEach(function (x) { if (x) x.classList.remove('bad'); });
+          if (!msg) { e.hidden = true; e.textContent = ''; return; }
+          e.textContent = msg; e.hidden = false;
+          if (el) { el.classList.add('bad'); try { el.focus(); } catch (e2) {} }
+        }
+
+        function renderTeachers() {
+          var host = $('teacherList');
+          if (!host) return;
+          host.innerHTML = '';
+          if (!mailStore.teachers.length) {
+            var emp = document.createElement('p');
+            emp.className = 'rc-empty';
+            emp.textContent = '아직 저장한 선생님 메일이 없어요. 아래 ‘다른 선생님 메일 추가’로 이름과 주소를 넣어 두면 다음부터 여기서 골라 보내요.';
+            host.appendChild(emp);
+            paintSel();
+            return;
+          }
+          mailStore.teachers.forEach(function (t) {
+            var card = document.createElement('div');
+            card.className = 'rc-card rc-teacher';
+            card.setAttribute('data-tid', t.id);
+            card.innerHTML =
+              '<div class="rc-trow">' +
+                '<button type="button" class="rc-head" data-pick-t="' + t.id + '" role="radio" aria-checked="false">' +
+                  '<span class="rc-dot"></span>' +
+                  '<span class="rc-tinfo">' + (t.name ? '<b></b>' : '') + '<span class="rc-email"></span></span>' +
+                '</button>' +
+                '<button type="button" class="rc-del" data-del-t="' + t.id + '" aria-label="저장한 메일 빼기">' + ic('i-x') + '</button>' +
+              '</div>' +
+              '<div class="inline-confirm"' + (confirmDel === t.id ? '' : ' hidden') + '>' +
+                '<span class="ic-text">‘' + esc(t.name || t.email) + '’ 메일을 저장 목록에서 뺄까요?</span>' +
+                '<button type="button" class="ic-btn" data-tdel-cancel="' + t.id + '">취소</button>' +
+                '<button type="button" class="ic-btn danger" data-tdel-ok="' + t.id + '">빼기</button>' +
+              '</div>';
+            if (t.name) card.querySelector('b').textContent = t.name;
+            var em = card.querySelector('.rc-email');
+            em.textContent = t.email;
+            if (!t.name) em.classList.add('solo');
+            host.appendChild(card);
+          });
+          paintSel();
+        }
+
+        function onSelfVal(v) {
+          setErr('', null);
+          if (emailOk(v)) {
+            if (mailStore.self !== v) { mailStore.self = v; saveMailStore(); }
+            $('selfTag').hidden = false;
+          } else if (!v) {
+            if (mailStore.self) { mailStore.self = ''; saveMailStore(); }
+            $('selfTag').hidden = true;
+          }
+        }
+        bindEmailField(selfIn, $('selfChips'), onSelfVal);
+        bindEmailField(directIn, $('directChips'), function () { setErr('', null); });
+        selfIn.addEventListener('focus', function () { setSel('self', null); });
+        selfIn.addEventListener('input', function () { if (sel.type !== 'self') setSel('self', null); });
+        directIn.addEventListener('focus', function () { setSel('direct', null); });
+        directIn.addEventListener('input', function () { if (sel.type !== 'direct') setSel('direct', null); });
+        root.addEventListener('input', function () { if (!sending) setStatus('', ''); });
+
+        // 다른 선생님 메일 추가 폼
+        var addForm = $('addTeacherForm');
+        var addBtn = $('addTeacherBtn');
+        function openAddForm() {
+          addForm.hidden = false; addBtn.hidden = true;
+          var e = $('tErr'); e.hidden = true; e.textContent = '';
+          setTimeout(function () { try { $('tName').focus(); } catch (e2) {} }, 40);
+        }
+        function closeAddForm() {
+          addForm.hidden = true; addBtn.hidden = false;
+          $('tName').value = ''; $('tEmail').value = '';
+          $('tChips').hidden = true; $('tChips').innerHTML = '';
+          var e = $('tErr'); e.hidden = true; e.textContent = '';
+        }
+        addBtn.addEventListener('click', openAddForm);
+        $('tCancel').addEventListener('click', closeAddForm);
+        bindEmailField($('tEmail'), $('tChips'), function () { var e = $('tErr'); e.hidden = true; });
+        function doAddTeacher() {
+          var name = String($('tName').value || '').replace(/\s+/g, ' ').trim().slice(0, 20);
+          var email = cleanEmail($('tEmail').value);
+          var err = $('tErr');
+          if (!email) { err.textContent = '메일 주소를 적어 주세요.'; err.hidden = false; try { $('tEmail').focus(); } catch (e) {} return; }
+          if (!emailOk(email)) { err.textContent = '메일 주소를 다시 확인해 주세요. 예) 아이디@naver.com'; err.hidden = false; try { $('tEmail').focus(); } catch (e) {} return; }
+          var dup = mailStore.teachers.some(function (x) { return x.email.toLowerCase() === email.toLowerCase(); });
+          if (dup) { err.textContent = '이미 저장해 둔 메일 주소예요.'; err.hidden = false; return; }
+          var t = { id: newMailTid(), name: name, email: email };
+          mailStore.teachers.push(t);
+          saveMailStore();
+          closeAddForm();
+          setSel('teacher', t.id);
+          setErr('', null);
+          renderTeachers();
+          showToast((name ? name : email) + ' 메일을 저장했어요');
+        }
+        $('tConfirm').addEventListener('click', doAddTeacher);
+        $('tName').addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); try { $('tEmail').focus(); } catch (e) {} } });
+        $('tEmail').addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); doAddTeacher(); } });
+
+        root.addEventListener('click', function (ev) {
+          var t = ev.target;
+          if (!t || !t.closest) return;
+          var pick = t.closest('[data-pick]');
+          if (pick) { setSel(pick.getAttribute('data-pick'), null); setErr('', null); return; }
+          var pickT = t.closest('[data-pick-t]');
+          if (pickT) { setSel('teacher', pickT.getAttribute('data-pick-t')); setErr('', null); return; }
+          var delT = t.closest('[data-del-t]');
+          if (delT) { confirmDel = delT.getAttribute('data-del-t'); renderTeachers(); return; }
+          var delC = t.closest('[data-tdel-cancel]');
+          if (delC) { confirmDel = null; renderTeachers(); return; }
+          var delOk = t.closest('[data-tdel-ok]');
+          if (delOk) {
+            var id = delOk.getAttribute('data-tdel-ok');
+            mailStore.teachers = mailStore.teachers.filter(function (x) { return x.id !== id; });
+            saveMailStore();
+            confirmDel = null;
+            if (sel.type === 'teacher' && sel.id === id) {
+              sel.type = mailStore.self ? 'self' : ''; sel.id = null;
+              setStatus('', '');
+            }
+            renderTeachers();
+            showToast('메일을 저장 목록에서 뺐어요');
+            return;
+          }
+        });
+
+        function chosenRecipient() {
+          if (sel.type === 'self') {
+            var v = cleanEmail(selfIn.value);
+            if (!v) { setErr('내 메일 주소를 적어 주세요.', selfIn); return null; }
+            if (!emailOk(v)) { setErr('메일 주소를 다시 확인해 주세요. 예) 아이디@naver.com', selfIn); return null; }
+            return v;
+          }
+          if (sel.type === 'teacher') {
+            var t = mailTeacherOf(sel.id);
+            if (t) return t.email;
+            setErr('받는 선생님을 다시 골라 주세요.', null); return null;
+          }
+          if (sel.type === 'direct') {
+            var d = cleanEmail(directIn.value);
+            if (!d) { setErr('받는 분의 메일 주소를 적어 주세요.', directIn); return null; }
+            if (!emailOk(d)) { setErr('메일 주소를 다시 확인해 주세요. 예) 아이디@naver.com', directIn); return null; }
+            return d;
+          }
+          setErr('받는 분을 먼저 골라 주세요. 내 메일·다른 선생님 메일·직접 입력 중 하나를 눌러 주세요.', null);
+          return null;
+        }
+
+        function finishSend(kind, msg) {
+          sending = false;
+          var btn = $('mailSendBtn');
+          if (btn) { btn.disabled = false; btn.classList.remove('sending'); }
+          setStatus(kind, msg);
+        }
+
+        // [한글 파일 메일로 보내기] — 한글 문서(.hwpx)를 만들어 발송기로 보낸다.
+        function doSendMail() {
+          if (sending) return;
+          setErr('', null);
+          var to = chosenRecipient();
+          if (!to) { setStatus('', ''); return; }
+          var url = mailRelayEndpoint();
+          if (!url) { setStatus('info', MAIL_UNSET_MSG); return; }
+          var h;
+          try { h = makeHwpx(doc); } catch (e) {
+            setStatus('err', '한글 파일을 만들지 못했어요. 잠시 뒤 다시 눌러 주세요.');
+            return;
+          }
+          var payload = {
+            to: to,
+            subject: mailSubjectText(doc),
+            body: buildMailBody(doc),
+            filename: hwpxFileName(doc),
+            hwpxBase64: bytesToBase64(h.bytes)
+          };
+          sending = true;
+          var btn = $('mailSendBtn');
+          if (btn) { btn.disabled = true; btn.classList.add('sending'); }
+          setStatus('info', MAIL_SENDING_MSG);
+          fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          }).then(function (res) {
+            return res.text();
+          }).then(function (txt) {
+            var out = null;
+            try { out = JSON.parse(txt); } catch (e) { out = null; }
+            if (out && out.ok === true) {
+              finishSend('ok', MAIL_DONE_MSG);
+              showToast(MAIL_DONE_MSG, 2800);
+            } else {
+              finishSend('err', MAIL_FAIL_MSG);
+            }
+          }, function () {
+            finishSend('err', MAIL_FAIL_MSG);
+          });
+        }
+
+        $('mailSendBtn').addEventListener('click', doSendMail);
+
+        renderTeachers();
+        paintSel();
+      }, { foot: footHtml });
+    };
+    if (activeSession) requestStop(activeSession, open); else open();
   }
   function buildMailtoHref(to) {
     var doc = docData();
     var subject = encodeURIComponent(mailSubjectText(doc));
     var body = encodeURIComponent(buildMailBody(doc).slice(0, 1500));
     return 'mailto:' + String(to || '').trim().replace(/[^A-Za-z0-9._%+@-]/g, '') + '?subject=' + subject + '&body=' + body;
-  }
-  function openMailApp() {
-    var to = cleanStr($('mailTo') ? $('mailTo').value : '', 120);
-    if (!isValidEmail(to)) { showMailErr('받는 사람 메일 주소를 확인해 주세요.'); return; }
-    var href = buildMailtoHref(to);
-    closeSheet();
-    try { window.location.href = href; } catch (e) { showToast('메일 앱을 열지 못했어요. 한글 파일을 저장해 직접 첨부해 주세요.'); }
-  }
-  function sendMailViaRelay() {
-    var doc = docData();
-    var to = cleanStr($('mailTo') ? $('mailTo').value : '', 120);
-    if (!isValidEmail(to)) { showMailErr('받는 사람 메일 주소를 확인해 주세요.'); return; }
-    var relay = mailRelayEndpoint();
-    if (!relay) { showMailErr('발송기 주소가 설정되지 않았어요.'); return; }
-    var btn = $('mailSendBtn'); if (btn) btn.disabled = true;
-    var res = $('mailResult');
-    if (res) { res.hidden = false; res.className = 'sheet-note'; res.textContent = '한글 파일을 만들어 보내는 중이에요…'; }
-    try {
-      var out = makeHwpx(doc);
-      var payload = { to: to, subject: mailSubjectText(doc), body: '말로 양호일지에서 보낸 한글 파일입니다.', filename: hwpxFileName(doc), hwpxBase64: bytesToBase64(out.bytes) };
-      fetch(relay, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
-        .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
-        .then(function (j) {
-          if (j && j.ok) { if (res) { res.className = 'notice-box ok'; res.textContent = '메일을 보냈어요! (파일 첨부 완료)'; } showToast('메일을 보냈어요! (파일 첨부 완료)'); }
-          else { if (res) { res.className = 'notice-box'; res.textContent = '메일을 보내지 못했어요. 잠시 뒤 다시 해 보거나 인터넷 연결을 확인해 주세요.'; } }
-          if (btn) btn.disabled = false;
-        })
-        .catch(function () {
-          if (res) { res.className = 'notice-box'; res.textContent = '메일을 보내지 못했어요. 잠시 뒤 다시 해 보거나 인터넷 연결을 확인해 주세요.'; }
-          if (btn) btn.disabled = false;
-        });
-    } catch (e) {
-      if (res) { res.className = 'notice-box'; res.textContent = '한글 파일을 만들지 못했어요.'; }
-      if (btn) btn.disabled = false;
-    }
   }
 
   /* ── 양식 미리보기 ── */
@@ -2838,21 +3174,6 @@ body.viewer-open .toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 86px
       switchDate(dv);
       return;
     }
-    if (t.closest('#mailAppBtn')) { openMailApp(); return; }
-    if (t.closest('#mailSendBtn')) { sendMailViaRelay(); return; }
-    if (t.closest('#mailSaveBtn')) { doHwpxSave(docData()); return; }
-    if (t.closest('#relaySaveBtn')) {
-      var ri = $('relayInput'); var rv = cleanStr(ri ? ri.value : '', 400);
-      var re = $('relayErr');
-      if (!isValidRelayUrl(rv)) {
-        if (re) { re.hidden = false; re.textContent = '주소 형식이 맞지 않아요. 발송기 배포 때 받은 주소를 그대로 붙여넣어 주세요.'; }
-        return;
-      }
-      try { localStorage.setItem(MAIL_RELAY_KEY, rv); } catch (e) {}
-      openMailSheet();
-      showToast('발송기 주소를 이 기기에 저장했어요.');
-      return;
-    }
     if (t.closest('#pvSaveBtn')) { doHwpxSave(docData()); return; }
   }
 
@@ -2922,6 +3243,7 @@ body.viewer-open .toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 86px
 
   function init() {
     loadState();
+    loadMailStore();
     bindStatic();
     BackNav.register('mode', function () { setMode('normal'); });
     BackNav.register('viewer', function () { closeViewer(); });
@@ -2961,6 +3283,7 @@ body.viewer-open .toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 86px
       buildMailBody: buildMailBody,
       doHwpxSave: doHwpxSave,
       doSharePhone: doSharePhone,
+      showToast: showToast,
       shareActionText: shareActionText,
       doBackupSave: doBackupSave,
       buildBackup: buildBackup,
