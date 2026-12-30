@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 웹앱 일반 병원 모드의 밝은 팔레트와 같다 (다크모드 없음) -->
+    <color name="bg">#F4F7FA</color>
+    <color name="brand">#0F3D6E</color>
+    <color name="brand2">#1E64B7</color>
+    <color name="ic_launcher_bg">#14488E</color>
+</resources>

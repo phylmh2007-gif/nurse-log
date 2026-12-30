@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 공유 창에 넘기는 .hwpx 임시 파일 -->
+    <cache-path name="share" path="share/" />
+    <!-- 처방전 카메라 촬영 결과 -->
+    <cache-path name="camera" path="camera/" />
+</paths>
