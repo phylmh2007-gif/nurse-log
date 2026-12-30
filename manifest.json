@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "말로 양호일지 — 말로 쓰는 양호일지",
+  "short_name": "말로 양호일지",
+  "description": "일반 병원·치과 진료를 말로 기록해 양호일지 양식(.hwpx)으로 저장하는 앱. 가입 없이 내 기기에만 저장되고 오프라인에서도 열립니다.",
+  "lang": "ko-KR",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#F4F7FA",
+  "theme_color": "#0F3D6E",
+  "categories": ["medical", "productivity"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
