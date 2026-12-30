@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0F3D6E">
-<meta name="app-version" content="1.0.0">
+<meta name="app-version" content="1.0.1">
 <meta name="description" content="일반 병원·치과 진료를 말로 기록해 양호일지 양식(.hwpx)으로 저장하는 앱">
 <title>말로 양호일지</title>
 <link rel="manifest" href="manifest.json">
@@ -546,7 +546,7 @@ body.viewer-open .toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 86px
 (function () {
   'use strict';
 
-  var APP_VERSION = '1.0.0';
+  var APP_VERSION = '1.0.1';
   var STORAGE_KEY = 'nurse-log:v1';
   // 메일 자동 발송기(Google Apps Script 웹 앱) 주소 — 비워 두면 메일 시트에서 이 기기에만 설정하거나 메일 앱으로 열 수 있어요.
   var MAIL_RELAY_URL = '';
@@ -1451,17 +1451,42 @@ body.viewer-open .toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 86px
     var p = parseYMD(doc.date);
     return p.m + '월' + p.d + '일 양호일지' + (doc.mode === 'dental' ? '(치과)' : '') + '.hwpx';
   }
+  var SHARE_LABEL_RE = /^【[^】]+】$/;
+  // 조치/판단명세를 글자 요약용 한 줄로. 뒤에 내용이 없는 빈 라벨(【처치 상황】 등)은 뺀다.
+  function shareActionText(action) {
+    var out = [], label = '', items = [];
+    var flush = function () {
+      if (items.length) {
+        if (label) out.push(label);
+        for (var i = 0; i < items.length; i++) out.push(items[i]);
+      }
+      label = ''; items = [];
+    };
+    String(action || '').replace(/\r/g, '').split('\n').forEach(function (raw) {
+      var t = raw.trim();
+      if (!t) return;
+      if (SHARE_LABEL_RE.test(t)) { flush(); label = t; return; }
+      items.push(t.replace(/^-\s*/, ''));
+    });
+    flush();
+    return out.join(' / ');
+  }
   function buildShareText(doc) {
     var lines = [];
     lines.push('[양호일지] ' + docDateText(doc) + ' · ' + MODE_KO[doc.mode]);
     if (doc.rows.length) {
-      var hospSet = [];
-      doc.rows.forEach(function (r) { var o = r.org || ''; if (o && hospSet.indexOf(o) < 0) hospSet.push(o); });
-      if (hospSet.length) lines.push('병원: ' + hospSet.join(', '));
+      var hospSet = [], hasHosp = false;
+      doc.rows.forEach(function (r) {
+        if (r.hospital) hasHosp = true;
+        var o = r.org || '';
+        if (o && hospSet.indexOf(o) < 0) hospSet.push(o);
+      });
+      if (hospSet.length) lines.push((hasHosp ? '병원: ' : '') + hospSet.join(', '));
     }
     doc.rows.forEach(function (r) {
       lines.push('- ' + r.name + ' (' + r.group + '조): ' + (r.content || '기록 없음').replace(/\s*\n+\s*/g, ' / '));
-      if (r.action) lines.push('  ' + r.action.replace(/\s*\n+\s*/g, ' / '));
+      var act = shareActionText(r.action);
+      if (act) lines.push('  ' + act);
     });
     if (!doc.rows.length) lines.push('(선택된 아동 없음)');
     return lines.join('\n');
@@ -1521,24 +1546,72 @@ body.viewer-open .toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 86px
       return ok;
     } catch (e) { return false; }
   }
+  var HWPX_SHARE_TYPES = ['application/hwp+zip', 'application/zip', 'application/octet-stream'];
+  var FILE_SHARE_BLOCKED_MSG = '이 브라우저는 한글 파일 바로 공유를 막아 뒀어요. 먼저 [한글 문서(.hwpx) 저장]으로 저장한 뒤 카톡에서 첨부해 주세요.';
+  /* .hwpx 파일을 공유 창에 넘길 수 있는지 MIME 순서대로 물어본다. 확장자는 .hwpx 그대로 둔다. */
+  function pickShareFile(blob, name) {
+    if (typeof File !== 'function' || typeof navigator.canShare !== 'function') return null;
+    for (var i = 0; i < HWPX_SHARE_TYPES.length; i++) {
+      var f = null;
+      try { f = new File([blob], name, { type: HWPX_SHARE_TYPES[i] }); } catch (e) { f = null; }
+      if (!f) continue;
+      var ok = false;
+      try { ok = !!navigator.canShare({ files: [f] }); } catch (e) { ok = false; }
+      if (ok) return f;
+    }
+    return null;
+  }
   function doSharePhone(doc) {
     doc = doc || docData();
     var text = buildShareText(doc);
     var title = '양호일지 ' + dateLongText(doc.date);
-    var fallback = function () {
+    var name = hwpxFileName(doc);
+    var isAbort = function (err) { return !!err && err.name === 'AbortError'; };
+    var copySummary = function (preMsg) {
       copyTextToClipboard(text).then(function (ok) {
-        showToast(ok ? '복사 완료! 원하는 앱에 붙여넣기 하세요.' : '복사하지 못했어요. 양식 미리보기에서 확인해 주세요.', 3600);
+        if (ok) showToast((preMsg ? preMsg + ' ' : '') + '복사 완료! 원하는 앱에 붙여넣기 하세요.', preMsg ? 6500 : 3600);
+        else showToast((preMsg ? preMsg + ' ' : '') + '복사하지 못했어요. 양식 미리보기에서 확인해 주세요.', preMsg ? 6000 : 3600);
       });
     };
-    if (typeof navigator.share !== 'function') { fallback(); return; }
-    var p = null;
-    try { p = navigator.share({ title: title, text: text }); } catch (e) { fallback(); return; }
-    if (p && p.then) {
-      p.then(function () {}, function (err) {
-        if (err && err.name === 'AbortError') return;
-        fallback();
-      });
+    // 파일 공유가 안 되는 브라우저에서는 예전처럼 요약 글자를 공유(없으면 복사)하고 안내를 띄운다.
+    var shareSummaryText = function () {
+      var hint = function () { showToast(FILE_SHARE_BLOCKED_MSG, 5600); };
+      if (typeof navigator.share !== 'function') { copySummary(FILE_SHARE_BLOCKED_MSG); return; }
+      var p = null;
+      try { p = navigator.share({ title: title, text: text }); } catch (e) { copySummary(FILE_SHARE_BLOCKED_MSG); return; }
+      if (p && p.then) {
+        p.then(hint, function (err) {
+          if (isAbort(err)) return;
+          copySummary(FILE_SHARE_BLOCKED_MSG);
+        });
+      } else { hint(); }
+    };
+
+    if (typeof navigator.share === 'function' && typeof navigator.canShare === 'function') {
+      var blob = null;
+      try { blob = makeHwpx(doc).blob; } catch (e) { blob = null; }
+      if (blob) {
+        var file = pickShareFile(blob, name);
+        if (file) {
+          var sp = null;
+          try { sp = navigator.share({ files: [file], title: title }); }
+          catch (e) {
+            if (!isAbort(e)) shareSummaryText();
+            return;
+          }
+          if (sp && sp.then) {
+            sp.then(function () {
+              showToast(name + ' 파일을 공유 창으로 보냈어요.', 3600);
+            }, function (err) {
+              if (isAbort(err)) return;
+              shareSummaryText();
+            });
+          }
+          return;
+        }
+      }
     }
+    shareSummaryText();
   }
   function mailRelayEndpoint() {
     var v = '';
@@ -2328,7 +2401,7 @@ body.viewer-open .toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 86px
     openSheet('저장 · 메일 · 카톡', function (body) {
       var h = '';
       h += '<button type="button" class="sheet-btn pri" data-act="hwpx-save"><span class="sb-ic">' + ic('i-dl') + '</span><span>한글 문서(.hwpx) 저장<small>지금 화면 그대로 양호일지 파일을 만들어 내려받아요</small></span></button>';
-      h += '<button type="button" class="sheet-btn" data-act="share-phone"><span class="sb-ic">' + ic('i-share') + '</span><span>휴대폰으로 공유하기<small>카톡·문자 등으로 보내요 (공유 창이 없으면 복사)</small></span></button>';
+      h += '<button type="button" class="sheet-btn" data-act="share-phone"><span class="sb-ic">' + ic('i-share') + '</span><span>한글 파일(.hwpx) 공유하기<small>카톡·문자로 .hwpx 파일을 바로 보내요 (안 되면 글자 요약으로)</small></span></button>';
       h += '<button type="button" class="sheet-btn" data-act="mail-open"><span class="sb-ic">' + ic('i-mail') + '</span><span>메일 보내기<small>한글 파일을 첨부해 메일로 보내요</small></span></button>';
       h += '<p class="sheet-note">' + esc(dateLongText(doc.date)) + ' · ' + MODE_KO[doc.mode] + ' · 선택 ' + doc.total + '명. 한글 파일은 이 기기 안에서 만들어지고 내가 누를 때만 밖으로 나가요.</p>';
       body.innerHTML = h;
@@ -2888,6 +2961,7 @@ body.viewer-open .toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 86px
       buildMailBody: buildMailBody,
       doHwpxSave: doHwpxSave,
       doSharePhone: doSharePhone,
+      shareActionText: shareActionText,
       doBackupSave: doBackupSave,
       buildBackup: buildBackup,
       openViewer: openViewer,
